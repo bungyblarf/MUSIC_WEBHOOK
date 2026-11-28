@@ -1,0 +1,26 @@
+name: Weekly music prompt
+on:
+  schedule:
+    - cron: "17 18 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Post a test prompt now"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python music_prompt.py
+        env:
+          MUSIC_WEBHOOK_URL: ${{ secrets.MUSIC_WEBHOOK_URL }}
+          FORCE: ${{ inputs.force }}
+      - run: |
+          git config user.name "music-bot"
+          git config user.email "music-bot@users.noreply.github.com"
+          if [ -f music_state.json ]; then git add music_state.json; fi
+          git diff --cached --quiet || (git commit -m "update music state" && git pull --rebase && git push)
