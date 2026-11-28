@@ -52,7 +52,7 @@ choice = random.choice(pool)
 
 payload = {"embeds": [{
     "title": KINDS[kind]["title"],
-    "description": f"**{choice}**\n\nDrop your pick below: song + artist, and a line on why.",
+    "description": f"**{choice}**\n\nCatch the vibe! any songs come to mind? :0",
     "color": KINDS[kind]["color"],
 }]}
 req = urllib.request.Request(
